@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Portfolio{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="{{ url_for('home.index') }}" class="nav-logo">PORT<span>.</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="{{ url_for('home.index') }}" {% if request.endpoint == 'home.index' %}class="active"{% endif %}>Home</a></li>
+      <li><a href="{{ url_for('about.index') }}" {% if request.endpoint == 'about.index' %}class="active"{% endif %}>About</a></li>
+      <li><a href="{{ url_for('skills.index') }}" {% if request.endpoint == 'skills.index' %}class="active"{% endif %}>Skills</a></li>
+      <li><a href="{{ url_for('projects.index') }}" {% if request.endpoint == 'projects.index' %}class="active"{% endif %}>Projects</a></li>
+      <li><a href="{{ url_for('contact.index') }}" {% if request.endpoint == 'contact.index' %}class="active"{% endif %}>Contact</a></li>
+      <li><a href="{{ url_for('chatbot.index') }}" {% if request.endpoint == 'chatbot.index' %}class="active"{% endif %}>AI Chat</a></li>
+      {% if session.get('admin_logged_in') %}
+      <li><a href="{{ url_for('admin.dashboard') }}" class="nav-admin">Admin</a></li>
+      <li><a href="{{ url_for('auth.logout') }}" class="nav-logout">Logout</a></li>
+      {% endif %}
+    </ul>
+  </div>
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-container">
+    {% for category, message in messages %}
+    <div class="flash flash-{{ category }}">
+      {{ message }}
+      <button onclick="this.parentElement.remove()">×</button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+
+    <!-- Brand column -->
+    <div class="footer-brand">
+      <a href="{{ url_for('home.index') }}" class="footer-logo">PORT<span>.</span></a>
+      <p class="footer-tagline">
+        {{ g_home.subtitle or 'Building things for the web.' }}
+      </p>
+      <!-- Social icons -->
+      <div class="footer-socials">
+        {% if g_contact.github_url %}
+        <a href="{{ g_contact.github_url }}" target="_blank" aria-label="GitHub" class="footer-social-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013-.4c1.02.01 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12 24 5.37 18.63 0 12 0z"/></svg>
+        </a>
+        {% endif %}
+        {% if g_contact.linkedin_url %}
+        <a href="{{ g_contact.linkedin_url }}" target="_blank" aria-label="LinkedIn" class="footer-social-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM3.56 20.45h3.56V9H3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45C23.21 24 24 23.23 24 22.27V1.73C24 .77 23.21 0 22.22 0z"/></svg>
+        </a>
+        {% endif %}
+        {% if g_contact.twitter_url %}
+        <a href="{{ g_contact.twitter_url }}" target="_blank" aria-label="Twitter/X" class="footer-social-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M18.24 3h3.55l-7.76 8.87L23 21h-7.15l-5.6-7.33L4.1 21H.54l8.31-9.5L1 3h7.33l5.07 6.7L18.24 3zm-1.25 16.2h1.97L7.1 5.04H4.99l12 14.16z"/></svg>
+        </a>
+        {% endif %}
+        {% if g_contact.instagram_url %}
+        <a href="{{ g_contact.instagram_url }}" target="_blank" aria-label="Instagram" class="footer-social-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.336 3.608 1.311.975.975 1.249 2.242 1.311 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.336 2.633-1.311 3.608-.975.975-2.242 1.249-3.608 1.311-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.336-3.608-1.311C2.499 19.483 2.225 18.216 2.163 16.85 2.105 15.584 2.093 15.204 2.093 12s.012-3.584.07-4.85C2.225 5.784 2.499 4.517 3.474 3.542c.975-.975 2.242-1.249 3.608-1.311C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.333.014 7.053.072 5.197.157 3.355.673 1.977 2.051.599 3.429.083 5.271 0 7.127-.014 8.407 0 8.815 0 12c0 3.185.014 3.593.072 4.873.083 1.856.599 3.698 1.977 5.076C3.427 23.327 5.269 23.843 7.125 23.928 8.405 23.986 8.813 24 12 24s3.595-.014 4.875-.072c1.856-.083 3.698-.599 5.076-1.977C23.329 20.573 23.845 18.731 23.93 16.875 23.988 15.595 24 15.187 24 12c0-3.187-.012-3.595-.07-4.875-.085-1.856-.601-3.698-1.979-5.076C20.573.671 18.731.155 16.875.072 15.595.014 15.187 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+        {% endif %}
+        {% if g_contact.website_url %}
+        <a href="{{ g_contact.website_url }}" target="_blank" aria-label="Website" class="footer-social-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Navigation column -->
+    <div class="footer-col">
+      <h4 class="footer-col-title">Navigation</h4>
+      <ul class="footer-links">
+        <li><a href="{{ url_for('home.index') }}">Home</a></li>
+        <li><a href="{{ url_for('about.index') }}">About</a></li>
+        <li><a href="{{ url_for('skills.index') }}">Skills</a></li>
+        <li><a href="{{ url_for('projects.index') }}">Projects</a></li>
+        <li><a href="{{ url_for('contact.index') }}">Contact</a></li>
+        <li><a href="{{ url_for('chatbot.index') }}">AI Chat</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact column -->
+    <div class="footer-col">
+      <h4 class="footer-col-title">Get In Touch</h4>
+      <ul class="footer-contact-list">
+        {% if g_contact.email %}
+        <li>
+          <span class="footer-contact-icon">✉</span>
+          <a href="mailto:{{ g_contact.email }}">{{ g_contact.email }}</a>
+        </li>
+        {% endif %}
+        {% if g_contact.phone %}
+        <li>
+          <span class="footer-contact-icon">📞</span>
+          <a href="tel:{{ g_contact.phone }}">{{ g_contact.phone }}</a>
+        </li>
+        {% endif %}
+        {% if g_contact.location %}
+        <li>
+          <span class="footer-contact-icon">📍</span>
+          <span>{{ g_contact.location }}</span>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+
+    <!-- CTA column -->
+    <div class="footer-col">
+      <h4 class="footer-col-title">Let's Work Together</h4>
+      <p class="footer-cta-text">Have a project in mind? I'd love to hear about it.</p>
+      <a href="{{ url_for('contact.index') }}" class="footer-cta-btn">Get In Touch →</a>
+      <a href="{{ url_for('chatbot.index') }}" class="footer-ai-btn">
+        <span class="footer-ai-dot"></span>
+        Chat with AI
+      </a>
+    </div>
+
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <span>© {{ 2025 }} {{ g_home.name or 'Portfolio' }}. All rights reserved.</span>
+      <span class="footer-divider">·</span>
+      <span>Built with Flask &amp; Supabase</span>
+      {% if session.get('admin_logged_in') %}
+      <span class="footer-divider">·</span>
+      <a href="{{ url_for('admin.dashboard') }}" class="footer-admin-link">Admin Panel</a>
+      {% else %}
+      <span class="footer-divider">·</span>
+      <a href="{{ url_for('auth.login') }}" class="footer-admin-link">Admin</a>
+      {% endif %}
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+
+<!-- Floating Admin Button -->
+{% if session.get('admin_logged_in') %}
+<div class="fab-admin-wrap">
+  <a href="{{ url_for('admin.dashboard') }}" class="fab-admin" title="Admin Dashboard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+    </svg>
+    <span class="fab-label">Dashboard</span>
+  </a>
+  <a href="{{ url_for('auth.logout') }}" class="fab-logout" title="Logout">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+      <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+    </svg>
+  </a>
+</div>
+{% else %}
+<a href="{{ url_for('auth.login') }}" class="fab-admin-login" title="Admin Login">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+    <path d="M7 11V7a5 5 0 0110 0v4"/>
+  </svg>
+</a>
+{% endif %}
+
+</body>
+</html>

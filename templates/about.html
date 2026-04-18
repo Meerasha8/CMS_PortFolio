@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="page-section about-section">
+  <div class="section-header">
+    <span class="section-tag">Who I Am</span>
+    <h2>{{ about.bio_title or 'About Me' }}</h2>
+  </div>
+  <div class="about-layout">
+    <div class="about-image-wrap">
+      {% if about.image_url %}
+      <div class="about-img-frame shape-{{ about.image_shape or 'circle' }}">
+        <img src="{{ about.image_url }}" alt="Profile photo" loading="lazy">
+      </div>
+      {% else %}
+      <div class="about-img-frame shape-circle about-placeholder">
+        <span>No Image Set</span>
+      </div>
+      {% endif %}
+    </div>
+    <div class="about-text">
+      <div class="bio-content">{{ about.bio or 'No bio added yet.' }}</div>
+      {% if about.resume_link %}
+      <a href="{{ about.resume_link }}" target="_blank" class="btn-primary" style="margin-top:2rem;display:inline-block;">
+        Download Resume ↗
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

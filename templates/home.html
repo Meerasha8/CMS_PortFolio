@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ home.name or 'Portfolio' }} – Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-greeting">{{ home.greeting or 'Hello, I\'m' }}</div>
+    <h1 class="hero-name">{{ home.name or 'Your Name' }}</h1>
+    <div class="hero-title-wrap">
+      <span class="hero-title" id="typedTitle">{{ home.title or 'Full Stack Developer' }}</span>
+      <span class="cursor">|</span>
+    </div>
+    <p class="hero-subtitle">{{ home.subtitle or 'I build things for the web' }}</p>
+    <div class="hero-collab">
+      <span class="collab-dot"></span>
+      {{ home.collab_text or 'Open to collaborations & new opportunities' }}
+    </div>
+    <div class="hero-cta">
+      <a href="{{ home.cta_link or '#' }}" class="btn-primary">{{ home.cta_text or 'View My Work' }}</a>
+      <a href="{{ url_for('contact.index') }}" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+{% endblock %}
